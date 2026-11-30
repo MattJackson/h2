@@ -292,6 +292,8 @@ impl Headers {
         self.header_block.sealed_path = spans;
     }
 
+    // `Segment` is crate-internal; `frame` is public only under the `unstable` feature.
+    #[allow(private_interfaces)]
     pub fn encode(
         mut self,
         encoder: &mut hpack::Encoder,
@@ -580,6 +582,8 @@ impl Continuation {
         Head::new(Kind::Continuation, END_HEADERS, self.stream_id)
     }
 
+    // `Segment` is crate-internal; `frame` is public only under the `unstable` feature.
+    #[allow(private_interfaces)]
     pub fn encode(
         self,
         dst: &mut EncodeBuf<'_>,
