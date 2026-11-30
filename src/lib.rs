@@ -130,6 +130,7 @@ pub mod client;
 pub mod ext;
 pub mod server;
 mod share;
+mod wipe;
 
 #[cfg(fuzzing)]
 #[cfg_attr(feature = "unstable", allow(missing_docs))]
@@ -162,3 +163,5 @@ impl<T, F: FnMut(&mut Context<'_>) -> Poll<T>> Future for PollFn<F> {
         (self.0)(cx)
     }
 }
+
+pub mod serialization;

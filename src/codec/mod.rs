@@ -16,7 +16,6 @@ use futures_sink::Sink;
 use std::pin::Pin;
 use std::task::{Context, Poll};
 use tokio::io::{AsyncRead, AsyncWrite};
-use tokio_util::codec::length_delimited;
 
 use std::io;
 
@@ -41,15 +40,8 @@ where
         // Wrap with writer
         let framed_write = FramedWrite::new(io);
 
-        // Delimit the frames
-        let delimited = length_delimited::Builder::new()
-            .big_endian()
-            .length_field_length(3)
-            .length_adjustment(9)
-            .num_skip(0) // Don't skip the header
-            .new_read(framed_write);
-
-        let mut inner = FramedRead::new(delimited);
+        // Cut the frames (3-byte length, then the 9-byte head; see `FramedRead`)
+        let mut inner = FramedRead::new(framed_write);
 
         // Use FramedRead's method since it checks the value is within range.
         inner.set_max_frame_size(max_frame_size);
@@ -59,6 +51,14 @@ where
 }
 
 impl<T, B> Codec<T, B> {
+    pub(crate) fn set_labels(
+        &mut self,
+        labels: std::sync::Arc<dyn crate::serialization::Labels>,
+        seal: bool,
+    ) {
+        self.framed_write().set_labels(labels, seal);
+    }
+
     /// Updates the max received frame size.
     ///
     /// The change takes effect the next time a frame is decoded. In other
