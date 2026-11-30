@@ -293,7 +293,7 @@ impl Headers {
     }
 
     // `Segment` is crate-internal; `frame` is public only under the `unstable` feature.
-    #[allow(private_interfaces)]
+    #[allow(unknown_lints, private_interfaces)]
     pub fn encode(
         mut self,
         encoder: &mut hpack::Encoder,
@@ -583,7 +583,7 @@ impl Continuation {
     }
 
     // `Segment` is crate-internal; `frame` is public only under the `unstable` feature.
-    #[allow(private_interfaces)]
+    #[allow(unknown_lints, private_interfaces)]
     pub fn encode(
         self,
         dst: &mut EncodeBuf<'_>,
