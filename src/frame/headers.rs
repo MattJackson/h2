@@ -292,9 +292,7 @@ impl Headers {
         self.header_block.sealed_path = spans;
     }
 
-    // `Segment` is crate-internal; `frame` is public only under the `unstable` feature.
-    #[allow(unknown_lints, private_interfaces)]
-    pub fn encode(
+    pub(crate) fn encode(
         mut self,
         encoder: &mut hpack::Encoder,
         dst: &mut EncodeBuf<'_>,
@@ -582,9 +580,7 @@ impl Continuation {
         Head::new(Kind::Continuation, END_HEADERS, self.stream_id)
     }
 
-    // `Segment` is crate-internal; `frame` is public only under the `unstable` feature.
-    #[allow(unknown_lints, private_interfaces)]
-    pub fn encode(
+    pub(crate) fn encode(
         self,
         dst: &mut EncodeBuf<'_>,
         segments: &mut Vec<crate::serialization::Segment>,
